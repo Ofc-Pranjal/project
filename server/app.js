@@ -4,6 +4,8 @@ import morgan from "morgan";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import authRoutes from "./routes/auth.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 dotenv.config();
 
@@ -23,6 +25,9 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Auth routes
+app.use("/api/auth", authRoutes);
+
 // Health endpoint to check server and MongoDB status
 app.get("/api/health", (req, res) => {
   const health = {
@@ -35,14 +40,10 @@ app.get("/api/health", (req, res) => {
 
 // Basic 404 handler for unknown routes
 app.use((req, res) => {
-  res.status(404).json({ error: "Not found" });
+  res.status(404).json({ success: false, error: { message: "Not found" } });
 });
 
 // Central error handler
-// eslint-disable-next-line no-unused-vars
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: "Internal server error" });
-});
+app.use(errorHandler);
 
 export default app;
