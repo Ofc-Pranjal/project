@@ -264,4 +264,14 @@ There are no automated tests in this repository yet. The server `package.json` d
 
 ## AI development experience
 
-TODO: author fills in
+I built ApplyTrack with Code0 in VS Code, using an OpenRouter free model. My workflow was to write a task prompt, read the plan Code0 produced, approve it, run the tasks, review the diff, and test with curl or the browser.
+
+1. **Scaffold**: I asked Code0 to scaffold the project, and it treated `server/` and `client/` as repositories to clone. I pointed it at the folder I already had open instead. Port 5000 returned 403 because of macOS AirPlay, so I moved the server to 5001.
+2. **Server package setup**: `package.json` was missing `"type": "module"` and scripts, which I caught when the server would not start. I had Code0 fix it.
+3. **Health endpoint placement**: `/api/health` returned `{"error": "Not found"}` because the route sat below the 404 handler. I had Code0 move it into `app.js` above the handler. It now returns `mongoConnection: true`.
+4. **Registration 500**: register returned 500. I traced it to the Mongoose 9 pre-save hook in `User.js` using a `next` callback. The fix was an async hook without `next`. Register then returned a token with no password in the response.
+5. **UI polish**: I asked for a design system and page styling. I checked that the diff touched only client styling, that no new dependencies were added, and that status changes still saved.
+6. **README generation**: I asked Code0 to generate the README, checked it against the code, and added the missing `server/.env.example`.
+7. **New application form**: Code0 added `NewApplicationForm.jsx` and a button on the Applications page. I checked that the server was untouched and tested the error path (bad URL) and the success path (new row appears) in the browser.
+
+Code0 needed supervision when its assumptions did not match the environment, such as the repository layout, the missing module type, and the health route sitting below the 404 handler. The Mongoose 9 hook issue also needed my own diagnosis before the fix worked. Writing the prompt, reading the plan, and testing each result kept those problems visible instead of letting them accumulate.

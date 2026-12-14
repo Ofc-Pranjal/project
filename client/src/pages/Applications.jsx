@@ -5,6 +5,7 @@ import ApplicationRow, {
   APPLICATION_STATUSES,
 } from "../components/ApplicationRow.jsx";
 import Pagination from "../components/Pagination.jsx";
+import NewApplicationForm from "../components/NewApplicationForm.jsx";
 
 const LIMIT = 20;
 
@@ -18,6 +19,7 @@ export default function Applications() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [showForm, setShowForm] = useState(false);
 
   const fetchApplications = useCallback(async () => {
     setLoading(true);
@@ -69,6 +71,15 @@ export default function Applications() {
     setPage(1);
   }
 
+  function handleCreated() {
+    setShowForm(false);
+    setPage(1);
+    setStatusFilter("");
+    setSearchInput("");
+    setQuery("");
+    fetchApplications();
+  }
+
   return (
     <div className="container">
       <Header />
@@ -78,7 +89,25 @@ export default function Applications() {
         <span className="page-count">
           {total} application{total === 1 ? "" : "s"}
         </span>
+        <button
+          type="button"
+          className="btn page-action"
+          onClick={() => setShowForm((prev) => !prev)}
+        >
+          {showForm ? "Close form" : "New application"}
+        </button>
       </div>
+
+      {showForm && (
+        <div className="card form-card">
+          <h3 className="form-title">New application</h3>
+          <NewApplicationForm
+            onSuccess={handleCreated}
+            onCancel={() => setShowForm(false)}
+            onError={setError}
+          />
+        </div>
+      )}
 
       <div className="filter-bar">
         <form className="search-box grow" onSubmit={handleSearchSubmit}>
