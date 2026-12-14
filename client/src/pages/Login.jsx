@@ -26,8 +26,9 @@ export default function Login() {
   }
 
   return (
-    <div className="container">
-      <div className="narrow">
+    <div className="auth-page">
+      <p className="auth-brand">ApplyTrack</p>
+      <div className="auth-card">
         <h1>Sign in</h1>
         {error && <div className="error">{error}</div>}
         <form onSubmit={handleSubmit}>
@@ -51,7 +52,11 @@ export default function Login() {
               required
             />
           </div>
-          <button className="btn" type="submit" disabled={submitting}>
+          <button
+            className="btn block"
+            type="submit"
+            disabled={submitting}
+          >
             {submitting ? "Signing in…" : "Sign in"}
           </button>
         </form>

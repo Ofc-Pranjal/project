@@ -21,8 +21,8 @@ export default function Header() {
   return (
     <header className="header">
       <h1>ApplyTrack</h1>
-      <div>
-        {user && <span className="user">{user.name || user.email}</span>}{" "}
+      <div className="header-actions">
+        {user && <span className="user">{user.name || user.email}</span>}
         <button type="button" className="btn secondary" onClick={handleLogout}>
           Log out
         </button>

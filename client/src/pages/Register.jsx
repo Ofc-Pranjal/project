@@ -31,8 +31,9 @@ export default function Register() {
   }
 
   return (
-    <div className="container">
-      <div className="narrow">
+    <div className="auth-page">
+      <p className="auth-brand">ApplyTrack</p>
+      <div className="auth-card">
         <h1>Create account</h1>
         {error && <div className="error">{error}</div>}
         <form onSubmit={handleSubmit}>
@@ -67,7 +68,11 @@ export default function Register() {
               minLength={8}
             />
           </div>
-          <button className="btn" type="submit" disabled={submitting}>
+          <button
+            className="btn block"
+            type="submit"
+            disabled={submitting}
+          >
             {submitting ? "Creating account…" : "Create account"}
           </button>
         </form>

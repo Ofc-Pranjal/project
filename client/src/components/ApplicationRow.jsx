@@ -38,26 +38,33 @@ export default function ApplicationRow({ application, onStatusChange, onError })
 
   return (
     <tr>
-      <td>{company}</td>
-      <td>{role}</td>
+      <td>
+        <div className="company-cell">
+          <span className="company-name">{company}</span>
+          <span className="company-role">{role}</span>
+        </div>
+      </td>
       <td>{type || "—"}</td>
       <td>{location || "—"}</td>
       <td>{salary != null ? salary : "—"}</td>
       <td>{formatDate(appliedDate)}</td>
       <td>{formatDate(followUpDate)}</td>
       <td>
-        <select
-          className="status-select"
-          value={status}
-          onChange={handleChange}
-          aria-label={`Status for ${company} ${role}`}
-        >
-          {APPLICATION_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+        <div className="status-cell">
+          <span className={`badge badge-${status}`}>{status}</span>
+          <select
+            className="status-select"
+            value={status}
+            onChange={handleChange}
+            aria-label={`Status for ${company} ${role}`}
+          >
+            {APPLICATION_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
       </td>
     </tr>
   );

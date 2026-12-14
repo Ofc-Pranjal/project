@@ -73,7 +73,30 @@ export default function Applications() {
     <div className="container">
       <Header />
 
-      <div className="toolbar">
+      <div className="page-title">
+        <h2>Applications</h2>
+        <span className="page-count">
+          {total} application{total === 1 ? "" : "s"}
+        </span>
+      </div>
+
+      <div className="filter-bar">
+        <form className="search-box grow" onSubmit={handleSearchSubmit}>
+          <div className="field grow">
+            <label htmlFor="search">Search company or role</label>
+            <input
+              id="search"
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search…"
+            />
+          </div>
+          <button type="submit" className="btn secondary">
+            Search
+          </button>
+        </form>
+
         <div className="field">
           <label htmlFor="status-filter">Status</label>
           <select
@@ -90,60 +113,65 @@ export default function Applications() {
             ))}
           </select>
         </div>
-
-        <form className="search-box" onSubmit={handleSearchSubmit}>
-          <div className="field">
-            <label htmlFor="search">Search company or role</label>
-            <input
-              id="search"
-              type="search"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search…"
-            />
-          </div>
-          <button type="submit" className="btn secondary">
-            Search
-          </button>
-        </form>
       </div>
 
       {error && <div className="error">{error}</div>}
 
       {loading ? (
-        <div className="state-text">Loading applications…</div>
+        <div className="state-text">
+          <div className="spinner" aria-hidden="true" />
+          <p className="state-message">Loading applications…</p>
+        </div>
       ) : items.length === 0 ? (
-        <div className="state-text">No applications found.</div>
+        <div className="state-text">
+          <div className="state-icon" aria-hidden="true">
+            📂
+          </div>
+          <p className="state-title">No applications found</p>
+          <p className="state-message">
+            Try a different search or filter, or check back later.
+          </p>
+          <button
+            type="button"
+            className="btn secondary"
+            onClick={() => {
+              setSearchInput("");
+              setQuery("");
+              setStatusFilter("");
+              setPage(1);
+            }}
+          >
+            Clear search &amp; filters
+          </button>
+        </div>
       ) : (
         <>
-          <table className="applications">
-            <thead>
-              <tr>
-                <th>Company</th>
-                <th>Role</th>
-                <th>Type</th>
-                <th>Location</th>
-                <th>Salary</th>
-                <th>Applied</th>
-                <th>Follow-up</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((application) => (
-                <ApplicationRow
-                  key={application._id}
-                  application={application}
-                  onStatusChange={handleStatusChange}
-                  onError={handleRowError}
-                />
-              ))}
-            </tbody>
-          </table>
+          <div className="table-wrap">
+            <table className="applications">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Type</th>
+                  <th>Location</th>
+                  <th>Salary</th>
+                  <th>Applied</th>
+                  <th>Follow-up</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((application) => (
+                  <ApplicationRow
+                    key={application._id}
+                    application={application}
+                    onStatusChange={handleStatusChange}
+                    onError={handleRowError}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Pagination page={page} pages={pages} onPageChange={setPage} />
-          <p className="muted">
-            {total} application{total === 1 ? "" : "s"}
-          </p>
         </>
       )}
     </div>
