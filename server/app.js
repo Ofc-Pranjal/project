@@ -5,6 +5,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.js";
+import applicationRoutes from "./routes/applications.js";
 import errorHandler from "./middleware/errorHandler.js";
 
 dotenv.config();
@@ -27,6 +28,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Auth routes
 app.use("/api/auth", authRoutes);
+
+// Application routes
+app.use("/api/applications", applicationRoutes);
 
 // Health endpoint to check server and MongoDB status
 app.get("/api/health", (req, res) => {
